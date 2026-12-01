@@ -1,19 +1,23 @@
 backup()
 {
-    mkdir -p $1/{{name}}/etc
-    cp -ra /etc/{{name}}/* $1/{{name}}/etc
-    cp -raT /var/lib/{{name}} $1/{{name}}/lib
+    if [ -z "$RESTIC_REPOSITORY" ]
+    then
+        mkdir -p $1/{{name}}/etc
+        cp -ra /etc/{{name}}/* $1/{{name}}/etc
+        cp -raT /var/lib/{{name}} $1/{{name}}/lib
+    else
+        restic backup --tag {{name}} /etc/{{name}} /var/lib/{{name}}
+    fi
 }
 
 restore()
 {
-    mkdir -p /etc/{{name}}
-    cp -ra $1/{{name}}/etc/* /etc/{{name}}
-    cp -raT $1/{{name}}/var/ /var/lib/{{name}}
-}
-
-sync()
-{
-    mkdir -p /etc/{{name}}
-    rsync -e "ssh -i /root/.ssh/rsync" -ra -X -A -S --stats root@$SOURCE_HOST:/etc/{{name}} /etc/|grep -E -v '(data|time):'
+    if [ -z "$RESTIC_REPOSITORY" ]
+    then
+        mkdir -p /etc/{{name}}
+        cp -ra $1/{{name}}/etc/* /etc/{{name}}
+        cp -raT $1/{{name}}/var/ /var/lib/{{name}}
+    else
+        echo "not implemented"
+    fi
 }
