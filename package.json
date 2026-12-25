@@ -57,7 +57,7 @@
             "aarch64"
           ],
           "dependencies": {
-            "systemd": ">=262.3",
+            "systemd": ">=263.1",
             "nginx-mainline": ">=1.31.11"
           },
           "content": {
